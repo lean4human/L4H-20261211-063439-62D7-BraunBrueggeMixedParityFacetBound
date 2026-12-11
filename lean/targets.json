@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-063439-62D7-BraunBrueggeMixedParityFacetBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$ and all positive integers $x_1,x_2,x_3$ with $x_1+x_2+x_3=n+1$, suppose that at least one of the three lengths is even and at least one is odd. Then\n$$\nN\\bigl(CB(x_1,x_2,x_3)\\bigr)\\le M(n).\n$$",
+          "title": "Braun–Bruegge’s mixed-parity facet bound for three-path graphs",
+          "value": "The bound is the mixed-parity case in the authors’ reduction of the facet-maximization problem for connected simple graphs with one more edge than vertices."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$ 和任意正整数 $x_1,x_2,x_3$，若 $x_1+x_2+x_3=n+1$，且三条路径的长度中既有偶数又有奇数，则\n$$\nN\\bigl(CB(x_1,x_2,x_3)\\bigr)\\le M(n).\n$$",
+          "title": "Braun 与 Bruegge 关于混合奇偶三路径图的棱面数上界猜想",
+          "value": "在原作者对边数比顶点数多一的连通简单图的棱面数极值问题的归约中，此上界处理三条路径的长度同时有奇数和偶数的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Braun",
+          "Kaitlin Bruegge"
+        ],
+        "locator": "Section Five, page twenty, Conjecture Five dot Two.",
+        "path": "README.md",
+        "prior_credit": "Braun and Bruegge posed the conjecture and determined the exact facet counts used in its formulation in Proposition Four dot Six and Corollary Four dot Seven. They gave the comparison value in Definition Three dot Three and the proof of Theorem Three dot Nine.",
+        "revision": "075df2922fb4111b8866638f38b19f8e0566a1d8",
+        "sha256": "badb6d32983f70a6af60a6866eeb3adea10ef999accd041b2e8bf245e364562d"
+      },
+      "state": "preparing",
+      "target_digest": "f05f4c1cb31fe1475b2cc3d19f86649977768e2129b8ecdca153a8d96bc4a745"
+    }
+  }
 }
