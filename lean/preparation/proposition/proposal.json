@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$ and all positive integers $x_1,x_2,x_3$ with $x_1+x_2+x_3=n+1$, suppose that at least one of the three lengths is even and at least one is odd.",
+      "id": "integer-domain-and-parity",
+      "lean_fragment": "  ∀ n a b c : ℕ, 3 ≤ n → 0 < a → 0 < b → 0 < c →\n    a + b + c = n + 1 → (a % 2 ≠ b % 2 ∨ b % 2 ≠ c % 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$ with vertex set $V$ and edge set $E(G)$, let\n$$\nP_G=\\operatorname{conv}\\{\\,\\pm(e_u-e_v):\\{u,v\\}\\in E(G)\\,\\},\n$$\nwhere $e_u$ are the standard basis vectors of $\\mathbb R^V$. Let $N(G)$ be the number of facets of $P_G$ in its affine hull.",
+      "id": "geometric-facet-count",
+      "lean_fragment": "  let alignedSum := fun a b c : ℕ =>\n    let shortest := min a (min b c)\n    Finset.sum (Finset.range (shortest + 1)) (fun j =>\n      Nat.choose a ((a - shortest) / 2 + j) *\n      Nat.choose b ((b - shortest) / 2 + j) *\n      Nat.choose c ((c - shortest) / 2 + j))\n  let contract := fun parity length : ℕ =>\n    if length % 2 = parity then length - 1 else length\n  let zeroChoices := fun parity length : ℕ =>\n    if length % 2 = parity then length else 1\n  let contractedCount := fun parity a b c : ℕ =>\n    zeroChoices parity a * zeroChoices parity b * zeroChoices parity c *\n      alignedSum (contract parity a) (contract parity b) (contract parity c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $CB(x_1,x_2,x_3)$ consists of three paths of lengths $x_1,x_2,x_3$ sharing two endpoints and otherwise vertex-disjoint.",
+      "id": "three-path-construction",
+      "lean_fragment": "  ∀ n a b c : ℕ, 3 ≤ n → 0 < a → 0 < b → 0 < c →\n    a + b + c = n + 1 → (a % 2 ≠ b % 2 ∨ b % 2 ≠ c % 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When two lengths are one, the repeated edge gives the same polytope as a single edge in its place. The facet count in this case is the count for the cycle of length $x_i+1$, where $x_i$ is the even length.",
+      "id": "unit-length-cases",
+      "lean_fragment": "  let alignedSum := fun a b c : ℕ =>\n    let shortest := min a (min b c)\n    Finset.sum (Finset.range (shortest + 1)) (fun j =>\n      Nat.choose a ((a - shortest) / 2 + j) *\n      Nat.choose b ((b - shortest) / 2 + j) *\n      Nat.choose c ((c - shortest) / 2 + j))\n  let contract := fun parity length : ℕ =>\n    if length % 2 = parity then length - 1 else length\n  let zeroChoices := fun parity length : ℕ =>\n    if length % 2 = parity then length else 1\n  let contractedCount := fun parity a b c : ℕ =>\n    zeroChoices parity a * zeroChoices parity b * zeroChoices parity c *\n      alignedSum (contract parity a) (contract parity b) (contract parity c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 3$, write $k=\\lfloor(n+1)/2\\rfloor$ and set $B(t)=t\\binom{t-1}{(t-1)/2}$ for positive odd $t$. The comparison value from the paper is\n$$\nM(n)=\n\\begin{cases}\nB(k+1)B(k-1), & n\\text{ odd},\\ k\\text{ even},\\\\\nB(k)^2, & n\\text{ odd},\\ k\\text{ odd},\\\\\n2B(k+1)B(k-1), & n\\text{ even},\\ k\\text{ even},\\\\\n2B(k)^2, & n\\text{ even},\\ k\\text{ odd}.\n\\end{cases}\n$$",
+      "id": "comparison-benchmark",
+      "lean_fragment": "  let oddCycleCount := fun length : ℕ =>\n    length * Nat.choose (length - 1) ((length - 1) / 2)\n  let benchmark := fun n : ℕ =>\n    let k := (n + 1) / 2\n    let cycleProduct :=\n      if k % 2 = 0 then oddCycleCount (k + 1) * oddCycleCount (k - 1)\n      else oddCycleCount k * oddCycleCount k\n    if n % 2 = 0 then 2 * cycleProduct else cycleProduct",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nN\\bigl(CB(x_1,x_2,x_3)\\bigr)\\le M(n).\n$$",
+      "id": "upper-bound",
+      "lean_fragment": "    contractedCount 0 a b c + contractedCount 1 a b c ≤ benchmark n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-075df2922fb4111b8866638f38b19f8e0566a1d8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts facets by contracting one edge on every path in the selected parity class and weighting by the possible edge choices. It adds the counts for the two classes and compares the total with the benchmark calculated from odd cycle counts.",
+      "credit": "Benjamin Braun and Kaitlin Bruegge posed this conjecture in Section Five of the fourth arXiv version. They derived the facet counts in Proposition Four dot Six and Corollary Four dot Seven and calculated the benchmark in the proof of Theorem Three dot Nine.",
+      "motivation": "For connected simple graphs with one more edge than vertex, Braun and Bruegge reduce the facet maximization question to cases by graph type. This conjecture addresses the remaining three-path case in which the lengths include both parities.",
+      "statement": "For every integer $n\\ge 3$ and all positive integers $x_1,x_2,x_3$ with $x_1+x_2+x_3=n+1$, suppose that at least one of the three lengths is even and at least one is odd. Then\n$$\nN\\bigl(CB(x_1,x_2,x_3)\\bigr)\\le M(n).\n$$",
+      "title": "Braun–Bruegge’s mixed-parity facet bound for three-path graphs"
+    },
+    "zh": {
+      "contribution": "形式化陈述分别选择偶长度路径和奇长度路径，在所选类别的每条路径上收缩一条边，并按可选边数计权。两类计数之和就是实际棱面数，并与按奇圈棱面数算出的基准比较。",
+      "credit": "本猜想由 Benjamin Braun 和 Kaitlin Bruegge 在论文第四版第五节提出。两位作者在命题四点六及推论四点七给出精确棱面计数，并在定理三点九的证明中计算比较值。",
+      "motivation": "原作者按图的类型归约了边数比顶点数多一的连通简单图的棱面数极值问题。此猜想处理归约后剩下的三路径情形，其中路径长度同时有奇数和偶数。",
+      "statement": "对每个整数 $n\\ge 3$ 和任意正整数 $x_1,x_2,x_3$，若 $x_1+x_2+x_3=n+1$，且三条路径的长度中既有偶数又有奇数，则\n$$\nN\\bigl(CB(x_1,x_2,x_3)\\bigr)\\le M(n).\n$$",
+      "title": "Braun 与 Bruegge 关于混合奇偶三路径图的棱面数上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-063439-62D7-BraunBrueggeMixedParityFacetBound",
+  "review_scope": {
+    "boundary_cases": "Contracting a unit path makes the minimum zero and leaves only the central binomial product. Two unit paths are the repeated-edge case. The benchmark at three and four vertices uses the paper’s arithmetic length-one factor, equal to one.",
+    "correspondence": {
+      "conclusion": "For each such graph the symmetric edge polytope’s facet count in its affine hull is at most the paper’s benchmark for the same vertex count.",
+      "correspondence": "After either parity contraction the remaining lengths share one parity. Aligned binomial factors count compatible path labels, and the product of original contracted-path lengths chooses the contracted edges. Their weighted sum is the geometric facet count.",
+      "definitions": "The graph is specified by three internally disjoint paths with common endpoints. The target uses the exact facet count from contracting one edge on every path of each parity class in turn. The odd cycle formulas give the benchmark.",
+      "hypotheses": "Every positive length triple is included when its total is one more than the vertex count and there is at least one odd and one even length. The vertex count is at least three.",
+      "reviewer": "site-review-xv7OSRwwUwQbtKOcodVUrOVyKt9lsUrVEZQqHu_rdNc",
+      "scope": "The target represents the entire independently stated Conjecture Five dot Two, including the length-one cases computed in Corollary Four dot Seven.",
+      "source_statement": "Braun and Bruegge pose the mixed-parity facet bound in Section Five, page twenty, Conjecture Five dot Two of the fourth arXiv version."
+    },
+    "dependencies": "Definition Two dot One, Lemma Two dot Five, Proposition Two dot Seven, Definition Three dot Three, the proof of Theorem Three dot Nine, Definition Four dot Two, Propositions Four dot Four and Four dot Six, and Corollary Four dot Seven justify the translation. The Lean target imports Mathlib for natural arithmetic, binomial coefficients and finite sums.",
+    "domains": "The four variables range over natural numbers. The vertex and positivity guards give the same admissible tuples as the integer statement, including every ordering of the paths.",
+    "nonvacuity": "The lengths one, one, and two at three vertices and one, two, and two at four vertices are admissible and give six and twelve facets respectively.",
+    "preparer": "site-publication-075df2922fb4111b8866638f38b19f8e0566a1d8",
+    "reviewer": "site-review-xv7OSRwwUwQbtKOcodVUrOVyKt9lsUrVEZQqHu_rdNc",
+    "source_sha256": "badb6d32983f70a6af60a6866eeb3adea10ef999accd041b2e8bf245e364562d",
+    "target_digest": "f05f4c1cb31fe1475b2cc3d19f86649977768e2129b8ecdca153a8d96bc4a745"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Braun",
+      "Kaitlin Bruegge"
+    ],
+    "locator": "Section Five, page twenty, Conjecture Five dot Two.",
+    "path": "README.md",
+    "prior_credit": "Braun and Bruegge posed the conjecture and determined the exact facet counts used in its formulation in Proposition Four dot Six and Corollary Four dot Seven. They gave the comparison value in Definition Three dot Three and the proof of Theorem Three dot Nine.",
+    "revision": "075df2922fb4111b8866638f38b19f8e0566a1d8",
+    "sha256": "badb6d32983f70a6af60a6866eeb3adea10ef999accd041b2e8bf245e364562d"
+  },
+  "source_digest": "badb6d32983f70a6af60a6866eeb3adea10ef999accd041b2e8bf245e364562d",
+  "sources": {
+    "README.md": {
+      "sha256": "badb6d32983f70a6af60a6866eeb3adea10ef999accd041b2e8bf245e364562d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let alignedSum := fun a b c : ℕ =>\n    let shortest := min a (min b c)\n    Finset.sum (Finset.range (shortest + 1)) (fun j =>\n      Nat.choose a ((a - shortest) / 2 + j) *\n      Nat.choose b ((b - shortest) / 2 + j) *\n      Nat.choose c ((c - shortest) / 2 + j))\n  let contract := fun parity length : ℕ =>\n    if length % 2 = parity then length - 1 else length\n  let zeroChoices := fun parity length : ℕ =>\n    if length % 2 = parity then length else 1\n  let contractedCount := fun parity a b c : ℕ =>\n    zeroChoices parity a * zeroChoices parity b * zeroChoices parity c *\n      alignedSum (contract parity a) (contract parity b) (contract parity c)\n  let oddCycleCount := fun length : ℕ =>\n    length * Nat.choose (length - 1) ((length - 1) / 2)\n  let benchmark := fun n : ℕ =>\n    let k := (n + 1) / 2\n    let cycleProduct :=\n      if k % 2 = 0 then oddCycleCount (k + 1) * oddCycleCount (k - 1)\n      else oddCycleCount k * oddCycleCount k\n    if n % 2 = 0 then 2 * cycleProduct else cycleProduct\n  ∀ n a b c : ℕ, 3 ≤ n → 0 < a → 0 < b → 0 < c →\n    a + b + c = n + 1 → (a % 2 ≠ b % 2 ∨ b % 2 ≠ c % 2) →\n    contractedCount 0 a b c + contractedCount 1 a b c ≤ benchmark n\n",
+    "state": "preparing",
+    "target_digest": "f05f4c1cb31fe1475b2cc3d19f86649977768e2129b8ecdca153a8d96bc4a745"
+  },
+  "target_id": "proposition"
+}

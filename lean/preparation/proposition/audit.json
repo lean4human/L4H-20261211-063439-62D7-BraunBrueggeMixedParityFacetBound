@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest positive mixed triple is a permutation of one, one, and two, which gives three vertices. The natural number guards retain this triple.",
+      "clause": "integer-domain-and-parity",
+      "conclusion": "The implication applies the same weak upper bound to each admissible triple, with the vertex count determining the benchmark.",
+      "definitions": "The remainders modulo two are precisely the two parity classes. An inequality between at least one adjacent pair is equivalent to the triple containing both classes.",
+      "dependencies": "Definition Four dot Two gives the path construction. Section Four supplies the vertex relation and Corollary Four dot Seven confirms both possible mixtures.",
+      "hypotheses": "The guards require at least three vertices, positive path lengths, and total length one greater than the vertex count. They impose no ordering or lower bound of two on any path.",
+      "nonvacuity": "The lengths one, two, and two on four vertices satisfy every guard and give a simple three-path graph.",
+      "quantifiers": "Lean quantifies over every vertex count and every ordered triple of path lengths. The guards make natural numbers and the source integers the same admissible domain.",
+      "scope_and_credit": "Braun and Bruegge pose this mixed-parity question as Conjecture Five dot Two on page twenty. Their preceding conjecture concerns common parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a unit path contracts, the shortest length is zero. The sum has its central term alone, which is the product of the surviving even-cycle counts.",
+      "clause": "geometric-facet-count",
+      "conclusion": "Each parity term counts one disjoint class of facet labels, so adding the terms gives the facet count in the conjecture.",
+      "definitions": "The polytope is the convex hull of both edge-vector signs. Its relative facet count is represented by two weighted sums of aligned binomial coefficients.",
+      "dependencies": "Definition Two dot One specifies the geometric invariant. Proposition Four dot Four supplies the aligned sum, and Proposition Four dot Six and Corollary Four dot Seven supply both weighted terms.",
+      "hypotheses": "Positive original lengths ensure each selected length has an edge to contract. Each class-specific contraction makes all resulting lengths have common parity.",
+      "nonvacuity": "For lengths two, two, and three, both contractions have positive lengths and corresponding weights four and three. Both branches occur in the count.",
+      "quantifiers": "The geometric count is replaced for every admissible mixed triple, including both possible choices of which parity occurs twice.",
+      "scope_and_credit": "The conversion to a finite sum uses the counts proved by Braun and Bruegge. The target asks for the upper bound for all mixed triples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A path of length one contributes no internal vertex. Two such paths give parallel endpoint edges without changing the two shared vertices or the vertex formula.",
+      "clause": "three-path-construction",
+      "conclusion": "The arithmetic left-hand side is evaluated on the path lengths of that graph and the benchmark is evaluated on its vertex count.",
+      "definitions": "A path with a given positive edge length contributes one fewer internal vertex. The internal vertices are disjoint, with only the two endpoints shared.",
+      "dependencies": "The graph model comes from Definition Four dot Two and the preceding Section Four reduction. The count then uses Corollary Four dot Seven.",
+      "hypotheses": "The three positive lengths therefore add to the vertex count plus one. The Lean minimum and symmetric product allow every ordering of the same three lengths.",
+      "nonvacuity": "One path of length one and two paths of length two give two endpoints and two distinct internal vertices, as the vertex relation predicts.",
+      "quantifiers": "Each positive length triple determines the graph with two shared endpoints and three labelled paths, independent of the order of the lengths.",
+      "scope_and_credit": "This is Braun and Bruegge’s three-path construction with exactly three paths, as in Conjecture Five dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one unit path the contracted graph is a wedge of the remaining even cycles. With two unit paths only the even cycle remains, and each zero coordinate contributes one.",
+      "clause": "unit-length-cases",
+      "conclusion": "The even contraction retains the unit paths. The odd contraction contributes the central even-cycle count, giving the two terms of the authors’ formula for this boundary.",
+      "definitions": "Two parallel endpoint edges supply the same convex-hull generators. After merging them, the remaining simple graph is the odd cycle formed by the even path and one direct edge.",
+      "dependencies": "Corollary Four dot Seven parts three through five cover unit paths. The even-cycle counts come from Lemma Two dot Five and multiply by Proposition Two dot Seven.",
+      "hypotheses": "A unit path is odd. If two paths are unit length, the third must have positive even length and the multiplier for each unit path is one.",
+      "nonvacuity": "For lengths one, one, and two, the two sums give four and two, agreeing with the six facets of the triangle.",
+      "quantifiers": "Every admissible triple with one or two unit paths is included. Three unit paths have common parity and are outside the conjecture.",
+      "scope_and_credit": "The repeated-edge convention follows from the authors’ convex hull and their explicit length-one case on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At three and four vertices the parameter is two and the formal length-one cycle factor equals one. The respective benchmarks are six and twelve, as in the paper’s formula.",
+      "clause": "comparison-benchmark",
+      "conclusion": "The benchmark multiplies the two odd-cycle factors and doubles that product exactly for even vertex counts. This yields the four displayed cases.",
+      "definitions": "The natural quotient of the vertex count plus one by two gives the parameter. The cycle helper multiplies the odd length by the middle binomial coefficient of the preceding even row.",
+      "dependencies": "Definition Three dot Three and the proof of Theorem Three dot Nine give the benchmark. Lemma Two dot Five and Proposition Two dot Seven give the factors.",
+      "hypotheses": "For an even parameter the neighboring lengths are positive and odd. For an odd parameter the two lengths equal the parameter, which is itself positive and odd.",
+      "nonvacuity": "At four vertices the benchmark is twelve and the admissible lengths one, two, and two give a facet count of twelve.",
+      "quantifiers": "The benchmark is defined for every admissible vertex count. Its two cycle factors are evaluated only at positive odd lengths.",
+      "scope_and_credit": "Braun and Bruegge compute this benchmark independently of the conjectured bound and use it in Conjecture Five dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admissible examples can attain the benchmark, so the weak inequality correctly retains equality in those cases.",
+      "clause": "upper-bound",
+      "conclusion": "The source and the formal statement bound the actual facet count by the benchmark. Both allow equality.",
+      "definitions": "The left side is the sum of the exact even-path and odd-path contraction counts. The right side is the four-case benchmark from the paper.",
+      "dependencies": "Conjecture Five dot Two states the inequality. Corollary Four dot Seven and the proof of Theorem Three dot Nine identify its left and right hand sides.",
+      "hypotheses": "The conclusion is conditional on the natural vertex bound, positivity, the total length relation and the presence of both parities.",
+      "nonvacuity": "The source and Lean both include the three-vertex repeated-edge example and the four-vertex simple example, with finite positive counts and benchmarks.",
+      "quantifiers": "The weak inequality is required for every positive mixed-parity triple at the specified total length, across odd and even vertex counts.",
+      "scope_and_credit": "This is the separately numbered mixed-parity case posed by Braun and Bruegge. Proposition Four dot Twelve proves the bound for two particular families of examples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7430399e514c2c6f208d0549b594f7f761166d4926798e61bab7f8f93809739c",
+  "repository": "lean4human/L4H-20261211-063439-62D7-BraunBrueggeMixedParityFacetBound",
+  "reviewer_operation": "site-review-xv7OSRwwUwQbtKOcodVUrOVyKt9lsUrVEZQqHu_rdNc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the entire Conjecture Five dot Two. The audit covers every quantified path triple, the positivity and mixed-parity guards, the graph and its relative facet count, the unit-length cases, the full benchmark and the direction of the inequality. Propositions Four dot Four and Four dot Six and every mixed case of Corollary Four dot Seven identify the geometric count with the arithmetic expression. The proof of Theorem Three dot Nine gives the benchmark for both parities of the vertex count. The title and attribution match the original independently numbered question of Benjamin Braun and Kaitlin Bruegge.",
+  "source_digest": "badb6d32983f70a6af60a6866eeb3adea10ef999accd041b2e8bf245e364562d",
+  "target_id": "proposition"
+}
