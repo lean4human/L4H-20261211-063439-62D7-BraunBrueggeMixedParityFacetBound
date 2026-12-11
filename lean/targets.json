@@ -24,6 +24,30 @@
           "value": "在原作者对边数比顶点数多一的连通简单图的棱面数极值问题的归约中，此上界处理三条路径的长度同时有奇数和偶数的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Contracting a unit path makes the minimum zero and leaves only the central binomial product. Two unit paths are the repeated-edge case. The benchmark at three and four vertices uses the paper’s arithmetic length-one factor, equal to one.",
+        "correspondence": {
+          "conclusion": "For each such graph the symmetric edge polytope’s facet count in its affine hull is at most the paper’s benchmark for the same vertex count.",
+          "correspondence": "After either parity contraction the remaining lengths share one parity. Aligned binomial factors count compatible path labels, and the product of original contracted-path lengths chooses the contracted edges. Their weighted sum is the geometric facet count.",
+          "definitions": "The graph is specified by three internally disjoint paths with common endpoints. The target uses the exact facet count from contracting one edge on every path of each parity class in turn. The odd cycle formulas give the benchmark.",
+          "hypotheses": "Every positive length triple is included when its total is one more than the vertex count and there is at least one odd and one even length. The vertex count is at least three.",
+          "reviewer": "site-review-xv7OSRwwUwQbtKOcodVUrOVyKt9lsUrVEZQqHu_rdNc",
+          "scope": "The target represents the entire independently stated Conjecture Five dot Two, including the length-one cases computed in Corollary Four dot Seven.",
+          "source_statement": "Braun and Bruegge pose the mixed-parity facet bound in Section Five, page twenty, Conjecture Five dot Two of the fourth arXiv version."
+        },
+        "dependencies": "Definition Two dot One, Lemma Two dot Five, Proposition Two dot Seven, Definition Three dot Three, the proof of Theorem Three dot Nine, Definition Four dot Two, Propositions Four dot Four and Four dot Six, and Corollary Four dot Seven justify the translation. The Lean target imports Mathlib for natural arithmetic, binomial coefficients and finite sums.",
+        "domains": "The four variables range over natural numbers. The vertex and positivity guards give the same admissible tuples as the integer statement, including every ordering of the paths.",
+        "evidence": {
+          "audit_sha256": "f0785073c67937ef6ad2930a265acef4365cf9e4e4d48e262cddff0063520f7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7430399e514c2c6f208d0549b594f7f761166d4926798e61bab7f8f93809739c"
+        },
+        "nonvacuity": "The lengths one, one, and two at three vertices and one, two, and two at four vertices are admissible and give six and twelve facets respectively.",
+        "preparer": "site-publication-075df2922fb4111b8866638f38b19f8e0566a1d8",
+        "reviewer": "site-review-xv7OSRwwUwQbtKOcodVUrOVyKt9lsUrVEZQqHu_rdNc",
+        "source_sha256": "badb6d32983f70a6af60a6866eeb3adea10ef999accd041b2e8bf245e364562d",
+        "target_digest": "f05f4c1cb31fe1475b2cc3d19f86649977768e2129b8ecdca153a8d96bc4a745"
+      },
       "source": {
         "authors": [
           "Benjamin Braun",
@@ -35,7 +59,7 @@
         "revision": "075df2922fb4111b8866638f38b19f8e0566a1d8",
         "sha256": "badb6d32983f70a6af60a6866eeb3adea10ef999accd041b2e8bf245e364562d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f05f4c1cb31fe1475b2cc3d19f86649977768e2129b8ecdca153a8d96bc4a745"
     }
   }
